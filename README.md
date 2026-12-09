@@ -2,32 +2,32 @@
 
 A Java Swing and MySQL-based desktop application designed to simplify online examinations through role-based access for Administrators, Teachers, and Students.
 
-The platform provides timed quizzes, question management, automatic evaluation, result tracking, leaderboards, and Excel result export through a user-friendly graphical interface.
+The platform provides timed quizzes, question management, automatic evaluation, result tracking, leaderboards, Excel result export, and dark and light themes through a user-friendly graphical interface.
 
 ## 🚀 Features
 
-### 👨‍💼 Admin Module
+### 1. Admin Module
 - View and manage registered users.
 - Manage user roles.
-- Access question management.
+- Access quiz question management.
 - View dashboard statistics.
 - Access the leaderboard.
 - Export quiz results to Excel.
 
-### 👨‍🏫 Teacher Module
+### 2. Teacher Module
 - View available quiz questions.
 - Add, edit, and delete questions.
 - View quiz results and student performance.
 - Access the leaderboard.
 
-### 🎓 Student Module
+### 3. Student Module
 - Register and log in.
 - Attempt timed examinations.
 - Select answers through an interactive quiz interface.
 - View quiz results and previous attempts.
 - Access the leaderboard.
 
-### ⭐ Additional Features
+### 4. Additional Features
 - Role-based authentication and access control.
 - 30-minute total quiz timer.
 - Automatic submission when the timer expires.
@@ -35,6 +35,7 @@ The platform provides timed quizzes, question management, automatic evaluation, 
 - MySQL database integration.
 - Excel result export.
 - Dark and Light theme support.
+- User-friendly Java Swing interface.
 
 ## 🛠️ Technologies Used
 
@@ -45,29 +46,30 @@ The platform provides timed quizzes, question management, automatic evaluation, 
 | MySQL 8 | Database management |
 | JDBC | Database connectivity |
 | Apache Maven | Build and dependency management |
+| Apache POI | Excel report generation |
 
 ## 📸 Application Screenshots
 
 ### 1. Login Page
-![Login Page](screenshots/login.png)
+![Login Page](Screenshots/login.png)
 
 ### 2. Admin Dashboard
-![Admin Dashboard](screenshots/Admin-Dashboard.png)
+![Admin Dashboard](Screenshots/Admin-Dashboard.png)
 
-### 3. Teacher Interface
-![Teacher Dashboard](screenshots/teacher-dashboard.png)
+### 3. Teacher Dashboard
+![Teacher Dashboard](Screenshots/teacher-dashboard.png)
 
 ### 4. Quiz Interface
-![Quiz Interface](screenshots/quiz-interface.png)
+![Quiz Interface](Screenshots/quiz-interface.png)
 
 ### 5. Result Page
-![Result Page](screenshots/result-page.png)
+![Result Page](Screenshots/result-page.png)
 
 ### 6. Leaderboard
-![Leaderboard](screenshots/leaderboard.png)
+![Leaderboard](Screenshots/leaderboard.png)
 
 ### 7. Registration Page
-![Registration Page](screenshots/registration-page.png)
+![Registration Page](Screenshots/registration-page.png)
 
 ## 📂 Project Structure
 
@@ -76,15 +78,16 @@ online-quiz/
 │
 ├── pom.xml
 ├── README.md
+├── .gitignore
 │
-├── screenshots/
-│   ├── login.png
+├── Screenshots/
 │   ├── Admin-Dashboard.png
-│   ├── teacher-dashboard.png
-│   ├── quiz-interface.png
-│   ├── result-page.png
 │   ├── leaderboard.png
-│   └── registration-page.png
+│   ├── login.png
+│   ├── quiz-interface.png
+│   ├── registration-page.png
+│   ├── result-page.png
+│   └── teacher-dashboard.png
 │
 └── src/
     └── main/
@@ -98,7 +101,6 @@ online-quiz/
                     ├── UserDAO.java
                     ├── ResultDAO.java
                     ├── ExcelExport.java
-                    │
                     └── gui/
                         ├── LoginFrame.java
                         ├── RegistrationFrame.java
@@ -133,9 +135,9 @@ USE online_quiz;
 ```
 
 4. Create the required tables for users, questions, and results according to the application's database schema.
-5. Configure your MySQL username and password in `DatabaseConnection.java`.
+5. Configure your local MySQL connection settings in `DatabaseConnection.java`.
 
-Ensure that your database credentials match your local MySQL configuration.
+**Important:** Do not publish real database passwords or other private credentials in this public repository.
 
 ## ▶️ Installation and Execution
 

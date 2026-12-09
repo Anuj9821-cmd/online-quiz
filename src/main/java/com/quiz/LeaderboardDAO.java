@@ -8,7 +8,28 @@ import javax.swing.table.DefaultTableModel;
 
 public class LeaderboardDAO {
 
+    public boolean hasCompletedExam(int userId) {
+
+        String sql = "SELECT 1 FROM results WHERE user_id = ? LIMIT 1";
+
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1, userId);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+
+        } catch (Exception e) {
+            throw new RuntimeException(
+                "Unable to verify exam completion: " + e.getMessage(), e
+            );
+        }
+    }
+
     public DefaultTableModel getLeaderboard() {
+
         String[] columns = {
             "Rank",
             "Student Name",
@@ -34,6 +55,7 @@ public class LeaderboardDAO {
             "ORDER BY best_percentage DESC, attempts DESC, u.name ASC";
 
         try (Connection con = DatabaseConnection.getConnection()) {
+
             if (con == null) {
                 throw new IllegalStateException(
                     "Database connection is null."
@@ -46,7 +68,9 @@ public class LeaderboardDAO {
                 int rank = 1;
 
                 while (rs.next()) {
+
                     double percentage = rs.getDouble("best_percentage");
+
                     String formattedPercentage =
                         rs.wasNull() ? "N/A"
                         : String.format("%.2f%%", percentage);

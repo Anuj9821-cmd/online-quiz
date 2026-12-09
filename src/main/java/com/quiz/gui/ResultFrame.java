@@ -1,3 +1,4 @@
+
 package com.quiz.gui;
 
 import com.quiz.User;
@@ -11,339 +12,157 @@ public class ResultFrame extends JFrame {
     private int score;
     private int totalQuestions;
 
-    public ResultFrame(
-            User user,
-            int score,
-            int totalQuestions) {
+    public ResultFrame(User user, int score, int totalQuestions) {
 
         this.user = user;
         this.score = score;
         this.totalQuestions = totalQuestions;
 
         setTitle("Quiz Result");
-
-        setSize(500, 450);
-
-        setDefaultCloseOperation(
-                JFrame.EXIT_ON_CLOSE
-        );
-
+        setSize(600, 450);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
-
         setResizable(false);
 
         createUI();
     }
 
-
-    // =====================================================
-    // CREATE UI
-    // =====================================================
-
     private void createUI() {
 
-        JPanel mainPanel =
-                new JPanel(
-                        new BorderLayout(15, 15)
-                );
+        JPanel mainPanel = new JPanel(new BorderLayout(15, 15));
 
         mainPanel.setBorder(
-                BorderFactory.createEmptyBorder(
-                        25, 30, 25, 30
-                )
+                BorderFactory.createEmptyBorder(25, 30, 25, 30)
         );
 
-
-        // =================================================
-        // TITLE
-        // =================================================
-
-        JLabel titleLabel =
-                new JLabel(
-                        "QUIZ COMPLETED!",
-                        SwingConstants.CENTER
-                );
-
-        titleLabel.setFont(
-                new Font(
-                        "Arial",
-                        Font.BOLD,
-                        28
-                )
+        JLabel titleLabel = new JLabel(
+                "QUIZ COMPLETED!",
+                SwingConstants.CENTER
         );
 
-        titleLabel.setForeground(
-                new Color(35, 90, 180)
+        titleLabel.setFont(new Font("Arial", Font.BOLD, 28));
+        titleLabel.setForeground(new Color(35, 90, 180));
+
+        JLabel messageLabel = new JLabel(
+                "Well done, " + user.getName() + "!",
+                SwingConstants.CENTER
         );
 
+        messageLabel.setFont(new Font("Arial", Font.PLAIN, 18));
 
-        // =================================================
-        // USER MESSAGE
-        // =================================================
-
-        JLabel messageLabel =
-                new JLabel(
-                        "Well done, "
-                                + user.getName()
-                                + "!",
-                        SwingConstants.CENTER
-                );
-
-        messageLabel.setFont(
-                new Font(
-                        "Arial",
-                        Font.PLAIN,
-                        18
-                )
+        JLabel scoreLabel = new JLabel(
+                "Score: " + score + " / " + totalQuestions,
+                SwingConstants.CENTER
         );
 
+        scoreLabel.setFont(new Font("Arial", Font.BOLD, 24));
 
-        // =================================================
-        // SCORE
-        // =================================================
+        double percentage = totalQuestions > 0
+                ? ((double) score / totalQuestions) * 100
+                : 0;
 
-        JLabel scoreLabel =
-                new JLabel(
-                        "Score: "
-                                + score
-                                + " / "
-                                + totalQuestions,
-                        SwingConstants.CENTER
-                );
-
-        scoreLabel.setFont(
-                new Font(
-                        "Arial",
-                        Font.BOLD,
-                        24
-                )
+        JLabel percentageLabel = new JLabel(
+                String.format("Percentage: %.2f%%", percentage),
+                SwingConstants.CENTER
         );
 
-
-        // =================================================
-        // PERCENTAGE
-        // =================================================
-
-        double percentage =
-                ((double) score
-                        / totalQuestions)
-                        * 100;
-
-
-        JLabel percentageLabel =
-                new JLabel(
-                        String.format(
-                                "Percentage: %.2f%%",
-                                percentage
-                        ),
-                        SwingConstants.CENTER
-                );
-
-        percentageLabel.setFont(
-                new Font(
-                        "Arial",
-                        Font.BOLD,
-                        20
-                )
-        );
-
-
-        // =================================================
-        // RESULT PANEL
-        // =================================================
-
-        JPanel resultPanel =
-                new JPanel(
-                        new GridLayout(
-                                4,
-                                1,
-                                5,
-                                5
-                        )
-                );
-
-
-        resultPanel.add(
-                messageLabel
-        );
-
-        resultPanel.add(
-                scoreLabel
-        );
-
-        resultPanel.add(
-                percentageLabel
-        );
-
+        percentageLabel.setFont(new Font("Arial", Font.BOLD, 20));
 
         String performance;
 
-
         if (percentage >= 80) {
-
-            performance =
-                    "Excellent performance!";
-
+            performance = "Excellent performance!";
         } else if (percentage >= 60) {
-
-            performance =
-                    "Good job! Keep improving.";
-
+            performance = "Good job! Keep improving.";
         } else if (percentage >= 40) {
-
-            performance =
-                    "Keep practicing!";
-
+            performance = "Keep practicing!";
         } else {
-
-            performance =
-                    "Don't give up. Try again!";
+            performance = "Don't give up. Try again!";
         }
 
-
-        JLabel performanceLabel =
-                new JLabel(
-                        performance,
-                        SwingConstants.CENTER
-                );
+        JLabel performanceLabel = new JLabel(
+                performance,
+                SwingConstants.CENTER
+        );
 
         performanceLabel.setFont(
-                new Font(
-                        "Arial",
-                        Font.PLAIN,
-                        16
-                )
+                new Font("Arial", Font.PLAIN, 16)
         );
 
-
-        resultPanel.add(
-                performanceLabel
+        JPanel resultPanel = new JPanel(
+                new GridLayout(4, 1, 5, 5)
         );
 
+        resultPanel.add(messageLabel);
+        resultPanel.add(scoreLabel);
+        resultPanel.add(percentageLabel);
+        resultPanel.add(performanceLabel);
 
-        // =================================================
-        // BUTTONS
-        // =================================================
+        JButton historyButton = new JButton("RESULT HISTORY");
+        JButton leaderboardButton = new JButton("VIEW LEADERBOARD");
+        JButton exitButton = new JButton("EXIT");
 
-        JButton historyButton =
-                new JButton(
-                        "VIEW RESULT HISTORY"
-                );
+        historyButton.setFont(new Font("Arial", Font.BOLD, 13));
+        leaderboardButton.setFont(new Font("Arial", Font.BOLD, 13));
+        exitButton.setFont(new Font("Arial", Font.BOLD, 13));
 
-        historyButton.setFont(
-                new Font(
-                        "Arial",
-                        Font.BOLD,
-                        14
-                )
+        leaderboardButton.setBackground(new Color(35, 150, 110));
+        leaderboardButton.setForeground(Color.WHITE);
+        leaderboardButton.setFocusPainted(false);
+
+        JPanel buttonPanel = new JPanel(
+                new FlowLayout(FlowLayout.CENTER, 10, 5)
         );
 
+        buttonPanel.add(historyButton);
+        buttonPanel.add(leaderboardButton);
+        buttonPanel.add(exitButton);
 
-        JButton exitButton =
-                new JButton(
-                        "EXIT"
-                );
+        historyButton.addActionListener(e -> {
 
-        exitButton.setFont(
-                new Font(
-                        "Arial",
-                        Font.BOLD,
-                        14
-                )
-        );
+            ResultHistoryFrame historyFrame =
+                    new ResultHistoryFrame(user);
 
+            historyFrame.setVisible(true);
+        });
 
-        JPanel buttonPanel =
-                new JPanel(
-                        new FlowLayout(
-                                FlowLayout.CENTER,
-                                15,
-                                5
-                        )
-                );
+        leaderboardButton.addActionListener(e -> {
 
+            LeaderboardFrame leaderboardFrame =
+                    new LeaderboardFrame(user);
 
-        buttonPanel.add(
-                historyButton
-        );
+            if (leaderboardFrame.isAccessGranted()) {
+                leaderboardFrame.setVisible(true);
+            }
+        });
 
-        buttonPanel.add(
-                exitButton
-        );
+        exitButton.addActionListener(e -> System.exit(0));
 
-
-        // =================================================
-        // BUTTON ACTIONS
-        // =================================================
-
-        historyButton.addActionListener(
-                e -> {
-
-                    ResultHistoryFrame historyFrame =
-                            new ResultHistoryFrame(
-                                    user
-                            );
-
-                    historyFrame.setVisible(true);
-                }
-        );
-
-
-        exitButton.addActionListener(
-                e -> System.exit(0)
-        );
-
-
-        // =================================================
-        // ADD COMPONENTS
-        // =================================================
-
-        mainPanel.add(
-                titleLabel,
-                BorderLayout.NORTH
-        );
-
-        mainPanel.add(
-                resultPanel,
-                BorderLayout.CENTER
-        );
-
-        mainPanel.add(
-                buttonPanel,
-                BorderLayout.SOUTH
-        );
-
+        mainPanel.add(titleLabel, BorderLayout.NORTH);
+        mainPanel.add(resultPanel, BorderLayout.CENTER);
+        mainPanel.add(buttonPanel, BorderLayout.SOUTH);
 
         add(mainPanel);
     }
 
-
-    // =====================================================
-    // MAIN
-    // =====================================================
-
     public static void main(String[] args) {
 
-        SwingUtilities.invokeLater(
-                () -> {
+        SwingUtilities.invokeLater(() -> {
 
-                    User testUser =
-                            new User(
-                                    1,
-                                    "Test User",
-                                    "test@gmail.com",
-                                    "1234"
-                            );
+            User testUser = new User(
+                    1,
+                    "Test User",
+                    "test@gmail.com",
+                    "1234"
+            );
 
-                    ResultFrame frame =
-                            new ResultFrame(
-                                    testUser,
-                                    4,
-                                    5
-                            );
+            ResultFrame frame = new ResultFrame(
+                    testUser,
+                    4,
+                    5
+            );
 
-                    frame.setVisible(true);
-                }
-        );
+            frame.setVisible(true);
+        });
     }
 }

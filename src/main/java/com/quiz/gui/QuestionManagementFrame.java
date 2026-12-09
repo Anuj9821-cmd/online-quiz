@@ -1,6 +1,8 @@
+
 package com.quiz.gui;
 
 import com.quiz.DatabaseConnection;
+import com.quiz.User;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -14,8 +16,15 @@ public class QuestionManagementFrame extends JFrame {
 
     private JTable table;
     private DefaultTableModel model;
+    private final User user;
 
     public QuestionManagementFrame() {
+        this(null);
+    }
+
+    public QuestionManagementFrame(User user) {
+        this.user = user;
+
         setTitle("Question Management");
         setSize(900, 500);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
@@ -54,10 +63,14 @@ public class QuestionManagementFrame extends JFrame {
         editButton.addActionListener(e -> editQuestion());
         deleteButton.addActionListener(e -> deleteQuestion());
         refreshButton.addActionListener(e -> loadQuestions());
+
         leaderboardButton.addActionListener(e -> {
-            LeaderboardFrame frame = new LeaderboardFrame();
-            frame.setLocationRelativeTo(this);
-            frame.setVisible(true);
+            LeaderboardFrame frame = new LeaderboardFrame(user);
+
+            if (frame.isAccessGranted()) {
+                frame.setLocationRelativeTo(this);
+                frame.setVisible(true);
+            }
         });
 
         loadQuestions();

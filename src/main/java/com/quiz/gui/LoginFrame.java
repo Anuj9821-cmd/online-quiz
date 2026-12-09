@@ -151,6 +151,7 @@ public class LoginFrame extends JFrame {
 
         questionManagementButton =
                 new JButton("Admin / Teacher Panel");
+
         styleButton(
                 questionManagementButton,
                 new Color(120, 75, 190)
@@ -239,13 +240,27 @@ public class LoginFrame extends JFrame {
 
             String role = user.getRole();
 
-            if ("TEACHER".equalsIgnoreCase(role)
-                    || "ADMIN".equalsIgnoreCase(role)) {
+            if ("ADMIN".equalsIgnoreCase(role)) {
 
                 JOptionPane.showMessageDialog(
                         this,
-                        "Welcome, " + user.getName()
-                                + "!\nRole: " + role,
+                        "Welcome, " + user.getName() + "!\nRole: ADMIN",
+                        "Login Successful",
+                        JOptionPane.INFORMATION_MESSAGE
+                );
+
+                dispose();
+
+                AdminDashboardFrame dashboard =
+                        new AdminDashboardFrame(user);
+
+                dashboard.setVisible(true);
+
+            } else if ("TEACHER".equalsIgnoreCase(role)) {
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Welcome, " + user.getName() + "!\nRole: TEACHER",
                         "Login Successful",
                         JOptionPane.INFORMATION_MESSAGE
                 );
@@ -253,7 +268,7 @@ public class LoginFrame extends JFrame {
                 dispose();
 
                 QuestionManagementFrame frame =
-                        new QuestionManagementFrame();
+                        new QuestionManagementFrame(user);
 
                 frame.setLocationRelativeTo(null);
                 frame.setVisible(true);
@@ -306,11 +321,17 @@ public class LoginFrame extends JFrame {
 
             String role = user.getRole();
 
-            if ("TEACHER".equalsIgnoreCase(role)
-                    || "ADMIN".equalsIgnoreCase(role)) {
+            if ("ADMIN".equalsIgnoreCase(role)) {
+
+                AdminDashboardFrame dashboard =
+                        new AdminDashboardFrame(user);
+
+                dashboard.setVisible(true);
+
+            } else if ("TEACHER".equalsIgnoreCase(role)) {
 
                 QuestionManagementFrame frame =
-                        new QuestionManagementFrame();
+                        new QuestionManagementFrame(user);
 
                 frame.setLocationRelativeTo(this);
                 frame.setVisible(true);
@@ -319,7 +340,7 @@ public class LoginFrame extends JFrame {
                 JOptionPane.showMessageDialog(
                         this,
                         "Access denied! Only teachers and admins "
-                                + "can open the Teacher Panel.",
+                                + "can open this panel.",
                         "Unauthorized Access",
                         JOptionPane.WARNING_MESSAGE
                 );
